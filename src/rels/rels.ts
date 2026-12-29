@@ -1,5 +1,8 @@
 import { Rels, RelUrls, ParserOptions, Element } from "../types.js";
-import { getAttributeValue } from "../helpers/attributes.js";
+import {
+  getAttributeValue,
+  splitAsciiWhitespace,
+} from "../helpers/attributes.js";
 import { relTextContent } from "../helpers/textContent.js";
 
 interface ParseRelOptions {
@@ -28,7 +31,7 @@ export const parseRel = (
     return;
   }
 
-  rel.split(" ").forEach((rel) => {
+  splitAsciiWhitespace(rel).forEach((rel) => {
     if (!rels[rel]) {
       rels[rel] = [];
     }

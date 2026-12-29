@@ -28,7 +28,7 @@ interface ParseMicroformatOptions extends ParsingOptions {
 }
 
 const getMicroformatType = (node: Element): string[] => {
-  const v2 = getClassNames(node, "h-");
+  const v2 = [...new Set(getClassNames(node, "h-"))];
   return v2.length ? v2 : convertV1RootClassNames(node);
 };
 

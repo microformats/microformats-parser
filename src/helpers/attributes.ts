@@ -13,11 +13,21 @@ export const getAttributeValue = (
   return attr?.length ? attr : undefined;
 };
 
+/**
+ * Splits a space-separated attribute value (class, rel, itemref, ...) into tokens.
+ * Tokens are separated by ASCII whitespace: space, tab, LF, FF and CR.
+ * https://infra.spec.whatwg.org/#split-on-ascii-whitespace
+ */
+export const splitAsciiWhitespace = (value: string): string[] =>
+  value.split(/[\t\n\f\r ]+/).filter((token) => token.length > 0);
+
 export const getClassNames = (
   node: Element,
   matcher?: RegExp | string,
 ): string[] => {
-  const classNames = getAttributeValue(node, "class")?.split(" ") || [];
+  const classNames = splitAsciiWhitespace(
+    getAttributeValue(node, "class") || "",
+  );
 
   return matcher
     ? classNames.filter((name) =>
@@ -53,12 +63,12 @@ export const getAttributeIfTag = (
 
 export const hasRelIntersect = (node: Element, toCompare: string[]): boolean =>
   Boolean(
-    getAttributeValue(node, "rel")
-      ?.split(" ")
-      .some((name) => toCompare.includes(name)),
+    splitAsciiWhitespace(getAttributeValue(node, "rel") || "").some((name) =>
+      toCompare.includes(name),
+    ),
   );
 
 export const getRelIntersect = (node: Element, toCompare: string[]): string[] =>
-  getAttributeValue(node, "rel")
-    ?.split(" ")
-    .filter((name) => toCompare.includes(name)) || [];
+  splitAsciiWhitespace(getAttributeValue(node, "rel") || "").filter((name) =>
+    toCompare.includes(name),
+  );

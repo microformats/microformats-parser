@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "type": ["h-card"],
+      "properties": {
+        "name": ["Jane"]
+      }
+    },
+    {
+      "type": ["h-card"],
+      "properties": {
+        "name": ["Alex"]
+      }
+    },
+    {
+      "type": ["h-entry"],
+      "properties": {
+        "name": ["Tab separated"],
+        "url": ["http://example.com/post"]
+      }
+    }
+  ],
+  "rels": {
+    "me": ["http://example.com/jane"],
+    "noopener": ["http://example.com/jane"],
+    "bookmark": ["http://example.com/post"],
+    "tag": ["http://example.com/post"]
+  },
+  "rel-urls": {
+    "http://example.com/jane": {
+      "rels": ["me", "noopener"],
+      "text": "Profile"
+    },
+    "http://example.com/post": {
+      "rels": ["bookmark", "tag"],
+      "text": "link"
+    }
+  }
+}
