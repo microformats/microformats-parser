@@ -14,6 +14,7 @@ import {
   hasRelIntersect,
   getAttributeValue,
   getClassNames,
+  splitAsciiWhitespace,
 } from "../helpers/attributes.js";
 import { hreviewAggregate } from "./hreview-aggregate.js";
 import { hresume } from "./hresume.js";
@@ -94,7 +95,7 @@ export const getV1IncludeNames = (node: Element): string[] => {
   const itemref = getAttributeValue(node, "itemref");
 
   if (itemref) {
-    return itemref.split(" ");
+    return splitAsciiWhitespace(itemref);
   }
 
   if (getClassNames(node).includes("include")) {
